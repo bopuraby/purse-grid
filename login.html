@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PulseGrid</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            /* Changed to allow scrolling if content gets too tall on small screens */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+            align-items: center;
+        }
+
+        .login-container,
+        .patch-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .login-container {
+            padding: 2.5rem;
+        }
+
+        .patch-container {
+            padding: 1.5rem;
+            max-height: 250px;
+            /* Limit height */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .patch-scroll-area {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 5px;
+            /* space for scrollbar */
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background-color: rgba(0, 0, 0, 0.2);
+            color: var(--text-primary);
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: var(--radius);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .login-btn:hover {
+            opacity: 0.9;
+        }
+
+        .error-message {
+            color: #ff4d4d;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        /* Patch Notes Styles */
+        .patch-container h3 {
+            font-size: 0.8rem;
+            /* Smaller title */
+            color: var(--text-secondary);
+            margin: 0 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .patch-item {
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+        }
+
+        .patch-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .patch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.3rem;
+        }
+
+        .version {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.75rem;
+            /* Smaller */
+        }
+
+        .date {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            /* Smaller */
+        }
+
+        .patch-container ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .patch-container li {
+            color: #aaa;
+            /* Dimmer text */
+            font-size: 0.75rem;
+            /* Smaller body text */
+            margin-bottom: 0.15rem;
+            padding-left: 8px;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .patch-container li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-size: 0.8rem;
+        }
+
+        /* Custom Scrollbar for Patch Area */
+        .patch-scroll-area::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .patch-scroll-area::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .patch-scroll-area::-webkit-scrollbar-thumb {
+            background: var(--text-secondary);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="login-container">
+            <h2 class="login-title">Only For VIP</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="login-btn">Let me in</button>
+                <div id="errorMessage" class="error-message"></div>
+            </form>
+        </div>
+
+        <div class="patch-container">
+            <h3>업데이트 로그</h3>
+            <div class="patch-scroll-area">
+                <div class="patch-item">
+                    <div class="patch-header">
+                        <span class="version">v1.1.0</span>
+                        <span class="date">2026.01.19</span>
+                    </div>
+                    <ul>
+                        <li>외부 접속 지원 추가 (Cloudflare Tunnel).</li>
+                        <li>모바일 접속용 QR 코드 생성 기능 추가.</li>
+                        <li>사용자 확대 (User3 ~ User5 추가).</li>
+                    </ul>
+                </div>
+                <!-- v1.0.0 -->
+                <div class="patch-item">
+                    <div class="patch-header">
+                        <span class="version">v1.0.0</span>
+                        <span class="date">2026.01.19</span>
+                    </div>
+                    <ul>
+                        <li>다중 사용자 인증 시스템 구현.</li>
+                        <li>관리자 및 일반 사용자 권한 추가.</li>
+                        <li>데이터 격리 구현 (개별 일기 및 운동 기록).</li>
+                        <li>로그인/로그아웃 기능 추가.</li>
+                    </ul>
+                </div>
+                <!-- v0.3.0 -->
+                <div class="patch-item">
+                    <div class="patch-header">
+                        <span class="version">v0.3.0</span>
+                        <span class="date">2026.01.18</span>
+                    </div>
+                    <ul>
+                        <li>모바일 UI 및 폰트 크기 최적화.</li>
+                        <li>운동 그래프 시인성 개선.</li>
+                        <li>기록 삭제 기능 추가.</li>
+                    </ul>
+                </div>
+                <!-- v0.2.0 -->
+                <div class="patch-item">
+                    <div class="patch-header">
+                        <span class="version">v0.2.0</span>
+                        <span class="date">2026.01.18</span>
+                    </div>
+                    <ul>
+                        <li>운동 기록 트래킹 기능 추가.</li>
+                        <li>체중 기록 및 시각화 기능 추가.</li>
+                        <li>운동 카테고리 및 선택 칩 추가.</li>
+                    </ul>
+                </div>
+                <!-- v0.1.0 -->
+                <div class="patch-item">
+                    <div class="patch-header">
+                        <span class="version">v0.1.0</span>
+                        <span class="date">2026.01.17</span>
+                    </div>
+                    <ul>
+                        <li>초기 출시: 레이저 캘린더 앱.</li>
+                        <li>기본 일기장 기능.</li>
+                        <li>다크 테마 UI 구현.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('errorMessage');
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    window.location.href = '/';
+                } else {
+                    errorDiv.textContent = data.error || 'Login failed';
+                    errorDiv.style.display = 'block';
+                }
+            } catch (err) {
+                errorDiv.textContent = 'An error occurred. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

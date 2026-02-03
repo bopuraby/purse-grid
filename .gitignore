@@ -1,0 +1,25 @@
+# Executables
+*.exe
+*.dll
+
+# Archives
+*.zip
+*.tar
+*.gz
+*.rar
+
+# Database
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Logs
+*.log
+
+id_rsa
+id_rsa.pub
